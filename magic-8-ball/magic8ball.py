@@ -1,5 +1,30 @@
 import random
 
+
+def main():
+    while True:
+        question = input("Ask a yes-or-no question (or type quit to exit): ")
+        if question.lower().strip() == "quit":
+            print("Goodbye!")
+            break
+        else:
+            reply = get_reply(question)
+            print(reply)
+
+
+def get_reply(question):
+    try:
+        question = question.strip()
+
+        if len(question) < 2:
+            return "Please enter a valid question."
+
+        reply = random.choice(answers)
+        return reply
+    except IndexError:
+        return "Error generating reply."
+
+
 answers = [
     # Positive
     "Without a doubt.",
@@ -27,12 +52,5 @@ answers = [
     "I seriously doubt it.",
 ]
 
-while True:
-    question = input("Ask a yes-or-no question (or type quit to exit): ")
-    if question.strip() == "":
-        print("Please enter a question.")
-    elif question.lower().strip() == "quit":
-        print("Goodbye!")
-        break
-    else:
-        print(random.choice(answers))
+if __name__ == "__main__":
+    main()
